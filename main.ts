@@ -1,12 +1,12 @@
-import * as fs from "node:fs";
+import f from "node:fs";
 
-const inputDirectory = process.env.MAKEFUN_INPUT_DIR || "/input";
-const outputDirectory = process.env.MAKEFUN_OUTPUT_DIR || "/output";
-const inputName = fs.readdirSync(inputDirectory).find((name) => name.endsWith(".in"));
-const text = fs.readFileSync(inputDirectory + "/" + inputName, "utf8");
-const lines = text === "" ? [] : text.split("\n");
-if (text.endsWith("\n")) lines.pop();
-const reversed = lines.map((line) => [...line].reverse().join(""));
+const i = process.env.MAKEFUN_INPUT_DIR || "/input";
+const o = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 
-fs.mkdirSync(outputDirectory, { recursive: true });
-fs.writeFileSync(outputDirectory + "/" + inputName.slice(0, -3) + ".out", reversed.length === 0 ? "" : reversed.join("\n") + "\n");
+const n = f.readdirSync(i).find((x) => x.endsWith(".in"))!;
+const c = f.readFileSync(`${i}/${n}`, "utf8");
+
+const r = c ? c.replace(/\n$/, "").split("\n").map((l) => [...l].reverse().join("")).join("\n") + "\n" : "";
+
+f.mkdirSync(o, { recursive: true });
+f.writeFileSync(`${o}/${n.slice(0, -2)}out`, r);
